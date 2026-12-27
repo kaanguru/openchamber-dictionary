@@ -1,0 +1,49 @@
+{
+  "name": "openchamber-dictionary",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-language dictionary extension for OpenChamber using sdcv and StarDict.",
+  "scripts": {
+    "build:panel": "bunx openchamber-guest-bundle panel/main.ts panel/main.js",
+    "build:service": "bunx openchamber-guest-bundle --node service/main.ts service/main.js",
+    "build": "bun run build:panel && bun run build:service"
+  },
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.12.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "openchamber-dictionary",
+        "name": "Dictionary",
+        "icon": "book-open",
+        "entry": "panel/index.html",
+        "mobile": true
+      },
+      "attach": "dialog",
+      "actions": [
+        {
+          "id": "lookup-selection",
+          "label": "Dictionary",
+          "icon": "book-open",
+          "where": "selection",
+          "display": "both"
+        }
+      ],
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "permissions": {
+          "exec": [
+            "sdcv"
+          ]
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@openchamber/sdk": "2.12.1"
+  }
+}
