@@ -54,25 +54,30 @@ body {
   gap: 4px;
 }
 
-.dict-close {
+.dict-icon-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
+  width: 28px;
   height: 28px;
-  padding: 0 8px;
+  padding: 0;
   border: 1px solid transparent;
   border-radius: var(--oc-radius, 8px);
   background: transparent;
   color: var(--oc-muted, #6b6b76);
-  font: inherit;
-  font-size: 12px;
   cursor: pointer;
 }
 
-.dict-close:hover {
+.dict-icon-button:hover {
   background: var(--oc-hover, rgba(127, 127, 140, 0.12));
   color: var(--oc-fg, inherit);
+}
+
+.dict-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
 }
 
 .dict-search {

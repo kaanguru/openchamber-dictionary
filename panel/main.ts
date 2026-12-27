@@ -136,6 +136,40 @@ type ResultState =
   | { kind: "sdcv-missing"; word: string }
   | { kind: "result"; word: string; dictionary: string; senses: string[] };
 
+type IconName = "settings" | "back" | "close";
+const ICON_PATHS: Record<IconName, string[]> = {
+  settings: [
+    "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z",
+    "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+  ],
+  back: ["m15 18-6-6 6-6"],
+  close: ["M18 6 6 18", "m6 6 12 12"],
+};
+
+function createIcon(name: IconName): SVGSVGElement {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("dict-icon");
+  for (const d of ICON_PATHS[name]) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", d);
+    svg.append(path);
+  }
+  return svg;
+}
+
+function renderIconButton(button: HTMLButtonElement, icon: IconName, label: string): void {
+  button.replaceChildren(createIcon(icon));
+  button.setAttribute("aria-label", label);
+  button.title = label;
+}
+
 const host = connectHost();
 const root = document.querySelector<HTMLDivElement>("#root");
 if (!root) throw new Error("Missing #root");
@@ -151,10 +185,10 @@ const headerActions = document.createElement("div");
 headerActions.className = "dict-header-actions";
 const settingsToggle = document.createElement("button");
 settingsToggle.type = "button";
-settingsToggle.className = "dict-close";
+settingsToggle.className = "dict-icon-button";
 const closeButton = document.createElement("button");
 closeButton.type = "button";
-closeButton.className = "dict-close";
+closeButton.className = "dict-icon-button";
 closeButton.hidden = true;
 closeButton.addEventListener("click", () => void host.close());
 headerActions.append(settingsToggle, closeButton);
@@ -467,8 +501,12 @@ function renderResult(): void {
 }
 
 function refreshUi(): void {
-  settingsToggle.textContent = showingSettings ? t("back") : t("settings");
-  closeButton.textContent = t("close");
+  renderIconButton(
+    settingsToggle,
+    showingSettings ? "back" : "settings",
+    showingSettings ? t("back") : t("settings"),
+  );
+  renderIconButton(closeButton, "close", t("close"));
   input.placeholder = t("placeholder");
   input.setAttribute("aria-label", t("wordLabel"));
   searchButton.textContent = t("search");

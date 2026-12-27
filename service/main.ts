@@ -7,7 +7,7 @@ const execFileAsync = promisify(execFile);
 
 const MAX_SELECTION_CHARS = 100;
 const MAX_DEFINITION_CHARS = 6000;
-const MAX_SENSES = 40;
+const MAX_SENSES = 9;
 const TRIM_PUNCTUATION = /^[.,;:!?…"'“”‘’()[\]{}]+|[.,;:!?…"'“”‘’()[\]{}]+$/g;
 
 type DictionaryEntry = {

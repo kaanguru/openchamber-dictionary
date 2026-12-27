@@ -1,5 +1,10 @@
 # OpenChamber Dictionary
 
+[![OpenChamber](https://img.shields.io/badge/OpenChamber-%E2%89%A5%202.12.0-2b2b2b?style=flat-square)](https://openchamber.dev)
+[![Requires sdcv](https://img.shields.io/badge/requires-sdcv-orange?style=flat-square)](#requirements)
+[![GitHub stars](https://img.shields.io/github/stars/kaanguru/openchamber-dictionary?style=flat-square)](https://github.com/kaanguru/openchamber-dictionary/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/kaanguru/openchamber-dictionary?style=flat-square)](https://github.com/kaanguru/openchamber-dictionary/commits/main)
+
 Multi-language dictionary extension for [OpenChamber](https://openchamber.dev). Select text in a message, right-click, and choose **Dictionary** to look it up with the local `sdcv` CLI and your installed StarDict dictionaries.
 
 The panel interface follows OpenChamber's language automatically (English and Turkish are included) and can be overridden in settings.
@@ -26,9 +31,49 @@ Every installed dictionary appears in the panel's **Language / dictionary** menu
 
 ## Install
 
-1. Open OpenChamber → **Settings → Extensions → Folder, ZIP, or URL**.
-2. Point it at this repository or a packaged ZIP and choose **Add**.
-3. Approve the local service permission. The service is required to run `sdcv`.
+### Step-by-step
+
+1. **Install `sdcv`.**
+   - Debian/Ubuntu: `sudo apt install sdcv`
+   - macOS: `brew install sdcv`
+   - Windows: put `sdcv.exe` on `PATH`, or note its full path for the extension settings.
+   - Other Linux: install `sdcv` with your distribution's package manager.
+2. **Install at least one StarDict dictionary.** Place the dictionary files (`.ifo`, `.idx`, `.dict`) in a folder, for example:
+   ```text
+   ~/.local/share/stardict/dic/my-dictionary/
+   ```
+   `sdcv` also searches its own default directories.
+3. **Verify the prerequisites.**
+   ```bash
+   sdcv -l
+   sdcv -n -- hello
+   ```
+   `sdcv -l` should list your dictionary, and the lookup should print a definition.
+4. **Add the extension to OpenChamber.** Open **Settings → Extensions**, then choose **Add** under **Folder, ZIP, or URL**:
+   - **URL / Git:** `https://github.com/kaanguru/openchamber-dictionary`
+   - **ZIP or folder:** use a downloaded repository ZIP or a cloned folder.
+5. **Approve the local service permission.** Allow the extension's `sdcv` local service when OpenChamber asks. The service is required to run lookups.
+6. **Open and configure the panel.** Open **Dictionary** from the rail or chat **+** menu, then open **Settings**:
+   - Select the dictionary in **Language / dictionary**.
+   - If your dictionary list is empty, set **Additional StarDict directory** to the folder containing the `.ifo`, `.idx`, and `.dict` files.
+   - If `sdcv` is not on `PATH`, set **sdcv command** to its full path.
+7. **Test a lookup.** Type a word and press **Search**, or select a word in a chat message and choose **Dictionary** from the context menu.
+
+### Copy-paste setup prompt
+
+If you use an AI agent with terminal access (such as OpenCode or an OpenChamber agent), you can paste this prompt to have it install and verify the prerequisites:
+
+```text
+Set up the prerequisites for the OpenChamber Dictionary extension on this machine. The extension uses the local `sdcv` CLI and StarDict dictionary files.
+
+1. Check whether `sdcv` is installed and available on PATH. If not, install it using the system package manager (Debian/Ubuntu: `sdcv` via apt; macOS: `sdcv` via Homebrew). If this platform cannot run `sdcv` natively, stop and tell me the best option.
+2. Search for existing StarDict dictionary files (`*.ifo` with matching `*.idx` and `*.dict`) under `~/.local/share/stardict/dic` and other standard `sdcv` locations.
+3. If no dictionary exists, ask me which language pair and dictionary I want before downloading anything. Do not overwrite existing dictionaries. If I provide files, place them under `~/.local/share/stardict/dic/<dictionary-name>/`.
+4. Verify with `sdcv -l` and `sdcv -n -- hello`. If `sdcv` is in a non-standard location or the dictionaries use a custom directory, tell me the exact values to enter in the extension's Settings.
+5. Report what you installed or changed, the `sdcv` command/path, and the dictionary directory. Do not modify OpenChamber configuration files.
+```
+
+### Manual ZIP or folder install
 
 For a manual ZIP install, include at least:
 

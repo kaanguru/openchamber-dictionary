@@ -6,7 +6,7 @@ import { promisify } from "node:util";
 var execFileAsync = promisify(execFile);
 var MAX_SELECTION_CHARS = 100;
 var MAX_DEFINITION_CHARS = 6000;
-var MAX_SENSES = 40;
+var MAX_SENSES = 9;
 var TRIM_PUNCTUATION = /^[.,;:!?…"'“”‘’()[\]{}]+|[.,;:!?…"'“”‘’()[\]{}]+$/g;
 function normalizeSelection(value) {
   return typeof value === "string" ? value.replace(/\s+/g, " ").trim().replace(TRIM_PUNCTUATION, "").trim().slice(0, MAX_SELECTION_CHARS) : "";
